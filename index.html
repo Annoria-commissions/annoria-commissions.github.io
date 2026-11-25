@@ -226,10 +226,9 @@ textarea.pv:focus{border-style:solid}
 .sb{background:var(--bg);color:var(--muted)!important}
 .mgrid.soon{margin-top:18px}
 .mgrid.soon .mcard{opacity:.55;border-style:dashed;box-shadow:none}
-#tg{background:var(--pink)}
 #dc{background:var(--lav)}
 #ml{background:var(--mint)}
-#tg,#dc,#ml{color:#2d2530;padding:16px;font-size:1.05rem}
+#dc,#ml{color:#2d2530;padding:16px;font-size:1.05rem}
 #more,#more2{background:transparent;box-shadow:none;border-color:transparent;color:var(--muted);text-decoration:underline;font-weight:500;padding:10px}
 .btn.ghost{background:transparent;border:0;box-shadow:none;color:var(--muted);text-decoration:underline;font-weight:600;font-size:.9rem;padding:10px}
 .btn.send{padding:17px;font-size:1.05rem;font-weight:700;background:var(--pink);color:#2d2530}
@@ -249,9 +248,9 @@ h1,h2,h3,.tab,.btn,.ib,.chip span,.ot b,.total,.spill,.mstep i{font-family:"Fred
 .dm{margin-top:28px;background:var(--card);border-radius:28px;padding:20px 16px;text-align:center;border:1.5px solid color-mix(in srgb,var(--ink) 15%,transparent);box-shadow:0 10px 24px -12px color-mix(in srgb,var(--ink) 40%,transparent)}
 .dm h3{margin:0 0 4px;font-size:1.3rem}
 .dm p{margin:0 0 14px;color:var(--muted);font-size:.92rem;font-weight:600}
-.dmb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dmb{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .dmb .btn{margin-top:0;padding:14px 6px;font-size:.95rem;color:#2d2530;border:0}
-.dm1{background:var(--pink)}.dm2{background:var(--lav)}.dm3{background:var(--mint)}
+.dm2{background:var(--lav)}.dm3{background:var(--mint)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);font-weight:700;font-size:.85rem;padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:transform .3s,opacity .3s;z-index:60;max-width:90vw}
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 .ocard .oh{padding-bottom:0}
@@ -496,7 +495,6 @@ function refreshCart(){
  sh.querySelector("#tot").textContent="~"+money(cartTotal());
  var pv=sh.querySelector("#pv");if(!pvEdited)pv.value=orderText();
  var t=pv.value;
- sh.querySelector("#tg").href="https://t.me/anno_ria?text="+encodeURIComponent(t);
  sh.querySelector("#ml").href=mailUrl("Commission order",t);
 }
 function copyOrder(x){
@@ -515,13 +513,11 @@ function openCart(){
  '<p class="hint">Final price is confirmed when we chat. You can change the message below before sending it:</p><textarea class="pv" id="pv" rows="12" aria-label="Your order message"></textarea><button class="ib" id="reset" style="margin-bottom:10px">↺ Reset message</button>'+
  '<button class="btn ghost" id="more2">➕ Add or change items</button>'+
  '<div class="step">Send my order</div>'+
- '<a class="btn send" id="tg" href="https://t.me/anno_ria" target="_blank" rel="noopener">💌 Send on Telegram</a>'+
  '<a class="btn send" id="dc" href="#">🎮 Send on Discord</a>'+
  '<a class="btn send" id="ml" href="#" target="_blank" rel="noopener">✉️ Send by email</a><div class="msg" id="msg"></div>';
  sh.querySelector("#who").value=contact;
  sh.querySelector(".close").onclick=close_;
  sh.querySelector("#more").onclick=close_;
- sh.querySelector("#tg").onclick=function(){copyOrder(" If it’s not already in the message box, just paste it.")};
  sh.querySelector("#dc").onclick=function(){copyOrder(" Find me on Discord: anno.ria");return false};
  sh.querySelector("#ml").onclick=function(){copyOrder(" If your email app didn’t open, send it to "+MAIL+" (the order is copied, just paste it).")};
  sh.querySelectorAll("[data-r]").forEach(function(b){b.onclick=function(){cart.splice(+b.dataset.r,1);updateBar();openCart()}});
@@ -549,7 +545,7 @@ document.querySelectorAll(".fact").forEach(function(b){b.onclick=function(){
 }});
 function openRequest(){
  var msg="Hi Annoria! I’d like to request a free drawing 🎨\nWhat I’d like: \nMy character / references: ";
- sh.innerHTML='<button class="close" aria-label="Close">×</button><h3>Request a free drawing</h3><p>Choose where to message me. Tell me what you’d like and send your character or references (no NSFW).</p><div class="dmb"><a class="btn dm1" href="https://t.me/anno_ria?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Telegram</a><button class="btn dm2" type="button" id="rqdc">Discord</button><a class="btn dm3" id="rqml" href="'+mailUrl("Free art request",msg)+'" target="_blank" rel="noopener">Email</a></div><p class="hint" style="text-align:center">On Discord, tapping the button copies my username: anno.ria</p>';
+ sh.innerHTML='<button class="close" aria-label="Close">×</button><h3>Request a free drawing</h3><p>Choose where to message me. Tell me what you’d like and send your character or references (no NSFW).</p><div class="dmb"><button class="btn dm2" type="button" id="rqdc">Discord</button><a class="btn dm3" id="rqml" href="'+mailUrl("Free art request",msg)+'" target="_blank" rel="noopener">Email</a></div><p class="hint" style="text-align:center">On Discord, tapping the button copies my username: anno.ria</p>';
  sh.querySelector(".close").onclick=close_;
  sh.querySelector("#rqdc").onclick=function(){copyText("anno.ria");toast("Copied Discord: anno.ria")};
  sh.querySelector("#rqml").onclick=function(){copyText(MAIL);toast("If your email app didn’t open, write to "+MAIL)};
